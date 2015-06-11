@@ -9,4 +9,11 @@
 
 Nesse primeiro momento vamos utilizar os seguintes serviços.
 
+![](https://github.com/nfscan/nfscan/blob/master/03-Documentation/02-DocAssets/wiki-dev-env-0.png)
+
+## Criando um bucket Amazon S3
+
+1. Faça o login no AWS Management Console e abra o console do Amazon S3 em https://console.aws.amazon.com/s3.
+2. Clique em Create Bucket.
 ![](https://github.com/nfscan/nfscan/blob/master/03-Documentation/02-DocAssets/wiki-dev-env-1.png)
+3. Na caixa de diálogo Create a Bucket, na caixa Bucket Name, insira um nome de bucket.
