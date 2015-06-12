@@ -78,3 +78,23 @@ Nessa etapa nós vamos criar algumas necessárias para o funcionamento do nfscan
 + Clique em continue em todos os steps até o último passo.
 
 ![](https://github.com/nfscan/nfscan/blob/master/03-Documentation/02-DocAssets/wiki-dev-env-9.png)
+
+## Criando um usuário no Amazon IAM
+
+Nessa etapa nós vamos criar uma policy para permitir acessos ao recursos que acabamos de criar. 
+
+Para isso você precisará saber duas coisas:
++ region - Vou utilizar ```sa-east-1``` para o AWS Region de São paulo. Caso esta não seja a região em que você vai colocar o nfscan verifique o [código da sua região](http://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-regions-availability-zones.html).
++ account id - Vou utilizar o número 000000000000 como meu account id, para saber o seu visite https://console.aws.amazon.com/billing/home#/account
+
+Agora que temos tudo em mãos, vamos criar o usuário de desenvolvimento.
+
++ Faça o login no AWS Management Console e abra o console do Amazon IAM em https://console.aws.amazon.com/iam/home#users.
++ Clique em Create New Users.
++ Crie um usuário chamado ```nfscan_development``` e **marque a opção** Generate an access key for each user.
+
+![](https://github.com/nfscan/nfscan/blob/master/03-Documentation/02-DocAssets/wiki-dev-env-10.png)
+
++ No final do processo, isso irá gerar uma access key e uma secret key. Copie isso em algum lugar que você tem certeza que não vai perder.
+
+![](https://github.com/nfscan/nfscan/blob/master/03-Documentation/02-DocAssets/wiki-dev-env-11.png)
