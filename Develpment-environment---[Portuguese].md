@@ -116,3 +116,39 @@ Agora que temos tudo em mãos, vamos criar o usuário de desenvolvimento.
 + No final do processo, isso irá gerar uma access key e uma secret key. Copie isso em algum lugar que você tem certeza que não vai perder.
 
 ![](https://github.com/nfscan/nfscan/blob/master/03-Documentation/02-DocAssets/wiki-dev-env-11.png)
+
+Agora temos que associar a policy que criamos a esse usuários:
+
++ Abra o console do Amazon IAM em https://console.aws.amazon.com/iam/home#users.
++ Clique usuário ```nfscan_development```.
+
+![](https://github.com/nfscan/nfscan/blob/master/03-Documentation/02-DocAssets/wiki-dev-env-15.png)
+
++ Clique no botão Attach Policy
+
+![](https://github.com/nfscan/nfscan/blob/master/03-Documentation/02-DocAssets/wiki-dev-env-16.png)
+
++ Marque a policy de nome ```nfscan_development_policy``` e clique em Attach Policy
+
+![](https://github.com/nfscan/nfscan/blob/master/03-Documentation/02-DocAssets/wiki-dev-env-17.png)
+
+## Executando o servidor localmente. 
+
+Nessa etapa vamos utilizar as chaves de acesso do usuário que criamos e o nome do bucket criado no começo do tutorial. Após isso, estaremos prontos para executar o servidor localmente.
+
++ Importe o projeto maven na IDE.
++ Edite o arquivo com as variáveis obtidos nos passos anteriores.
+
+![](https://github.com/nfscan/nfscan/blob/master/03-Documentation/02-DocAssets/wiki-dev-env-18.png)
+
++ Crie uma configuração Maven com os seguintes parâmetros.
+
+![](https://github.com/nfscan/nfscan/blob/master/03-Documentation/02-DocAssets/wiki-dev-env-19.png)
+
++ Clique em Run.
+
+Se você seguiu os passos corretamente você deve visualizar algo bem similar a isso:
+
+![](https://github.com/nfscan/nfscan/blob/master/03-Documentation/02-DocAssets/wiki-dev-env-20.png)
+
+Pronto. :+1: 
