@@ -41,7 +41,7 @@ Mais informações sobre esta requisição consulte o [javadoc](http://www.nfsca
 
 ### POST /fe/taxreceipts/process/check.action
 
-Verifica se o pedido de extração de dados já foi concluído pelo serviço [ocr-process-service](https://github.com/nfscan/ocr-processing-service). Você pode chamar este serviço indefinida vezes, porém recomendamos que faça com um limite de tentativas para situações em que houve algum erro ao processar tal cupom fiscal. Ex.: Chamadas de 3 em 3 segundos com o limite máximo de chamadas de 10. a.k.a. 30 de timeout antes de informar o usuário que houve algum erro. 
+Verifica se o pedido de extração de dados já foi concluído pelo serviço [ocr-process-service](https://github.com/nfscan/ocr-processing-service). Você pode chamar este serviço indefinida vezes, porém recomendamos que faça com um limite de tentativas para situações em que houve algum erro ao processar tal cupom fiscal. Ex.: Chamadas de 3 em 3 segundos com o limite máximo de chamadas de 10. a.k.a. 30 segundos de timeout antes de informar o usuário que houve algum erro. 
 
 **Parâmetros**
 
