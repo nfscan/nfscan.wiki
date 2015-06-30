@@ -90,7 +90,7 @@ Mais informações sobre esta requisição consulte o [javadoc](http://www.nfsca
 
 ### POST /fe/taxreceipts/process/donate.action
 
-Finaliza o processo de doação de um cupom fiscal. Os dados doados vão para um interface de administração onde poderão ser visualizadas todas as doações feitas através dos aplicativos que utilizam o nfscan.
+Finaliza o processo de doação de um cupom fiscal. Os dados doados vão para uma interface de administração onde poderão ser visualizadas todas as doações feitas através dos aplicativos que utilizam o nfscan.
 
 **Parâmetros**
 
@@ -99,7 +99,7 @@ Nome | Descrição | Obrigatório
 cnpj | CNPJ do cupom fiscal | Sim
 date | Data do cupom fiscal | Sim
 coo | Contador de Ordem de Operação do cupom fiscal | Sim
-total | Contador de Ordem de Operação do cupom fiscal | Sim
+total | Valor total do cupom fiscal | Sim
 transactionId | Identificador de transação obtido na requisição auth | Sim
 
 **Retorno**
