@@ -87,3 +87,35 @@ Caso houve algum erro por parte do servidor e/ou dos parâmetros informados.
 ```
 
 Mais informações sobre esta requisição consulte o [javadoc](http://www.nfscan.cc/docs/nfscan/apidocs/cc/nfscan/server/controller/fe/TaxReceiptMobileController.html#check(java.lang.String,%20java.lang.String)) 
+
+### POST /fe/taxreceipts/process/donate.action
+
+Finaliza o processo de doação de um cupom fiscal. Os dados doados vão para um interface de administração onde poderão ser visualizadas todas as doações feitas através dos aplicativos que utilizam o nfscan.
+
+**Parâmetros**
+
+Nome | Descrição | Obrigatório
+--- | --- | ---
+cnpj | CNPJ do cupom fiscal | Sim
+date | Data do cupom fiscal | Sim
+coo | Contador de Ordem de Operação do cupom fiscal | Sim
+total | Contador de Ordem de Operação do cupom fiscal | Sim
+transactionId | Identificador de transação obtido na requisição auth | Sim
+
+**Retorno**
+
+```JSON
+{
+    "success": true
+}
+```
+
+Caso houve algum erro por parte do servidor e/ou dos parâmetros informados.
+
+```JSON
+{
+    "success" : false
+}
+```
+
+Mais informações sobre esta requisição consulte o [javadoc](http://www.nfscan.cc/docs/nfscan/apidocs/cc/nfscan/server/controller/fe/TaxReceiptMobileController.html#donate(java.lang.String,%20java.util.Date,%20java.lang.String,%20double,%20java.lang.String)) 
