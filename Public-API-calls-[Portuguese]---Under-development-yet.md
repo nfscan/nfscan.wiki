@@ -14,3 +14,76 @@ Gera uma senha e um identificador de transação que deverá ser processado e gu
     "signature": "PASS"
 }
 ```
+
+Mais informações sobre esta requisição consulte o [javadoc](http://www.nfscan.cc/docs/nfscan/apidocs/cc/nfscan/server/controller/fe/TaxReceiptMobileController.html#auth())
+
+### POST /fe/taxreceipts/process/start.action
+
+Inicia o processo extração de dados de um cupom fiscal. Este processo envia a requisição de processamento para uma fila que será processada posteriormente pelo serviço [ocr-process-service](https://github.com/nfscan/ocr-processing-service).
+
+**Parâmetros**
+
+Nome | Descrição | Obrigatório
+--- | --- | ---
+base64Image | Imagem codificada em Base64. Recomendamos que esta seja um JPEG com qualidade .90 por questões de tamanho, porém o [ocr-process-service](https://github.com/nfscan/ocr-processing-service) suporta outros tipos de imagem como gif, png, jpeg, tiff | Sim
+transactionId | Identificador de transação obtido na requisição auth | Sim
+counterSignature | Contra senha gerada a partir da senha obtida na requisição auth. Se você estiver no ambiente de desenvolvimento qualquer valor informado aqui será aceito. | Sim
+
+**Retorno**
+
+```JSON
+{
+    "success": true
+}
+```
+
+Mais informações sobre esta requisição consulte o [javadoc](http://www.nfscan.cc/docs/nfscan/apidocs/cc/nfscan/server/controller/fe/TaxReceiptMobileController.html#start(java.lang.String,%20java.lang.String,%20java.lang.String)) 
+
+### POST /fe/taxreceipts/process/check.action
+
+Verifica se o pedido de extração de dados já foi concluído pelo serviço [ocr-process-service](https://github.com/nfscan/ocr-processing-service). Você pode chamar este serviço indefinida vezes, porém recomendamos que faça com um limite de tentativas para situações em que houve algum erro ao processar tal cupom fiscal. Ex.: Chamadas de 3 em 3 segundos com o limite máximo de chamadas de 10. a.k.a. 30 de timeout antes de informar o usuário que houve algum erro. 
+
+**Parâmetros**
+
+Nome | Descrição | Obrigatório
+--- | --- | ---
+transactionId | Identificador de transação obtido na requisição auth | Sim
+counterSignature | Contra senha gerada a partir da senha obtida na requisição auth. Se você estiver no ambiente de desenvolvimento qualquer valor informado aqui será aceito. | Sim
+
+**Retorno**
+
+Caso o cupom fiscal foi processado com sucesso. Observe que a propriedade ```processed``` precisa ser igual a ```true``` e que os campos ```cnpj,date,coo,total``` são nullable, isso significa que eles poder ser igual a ```null``` caso não seja possível reconhecer algum valor no processo de extração de dados.
+
+```JSON
+{
+    "success" : true,
+    "ocrTransaction" : {
+        "processed": true,
+        "cnpj": "01234567891234",
+        "date": "30/06/2015",
+        "coo": "012345",
+        "total": 5.67
+    }
+}
+```
+
+Caso o cupom fiscal não foi processado ainda.
+
+```JSON
+{
+    "success" : true,
+    "ocrTransaction" : {
+        "processed": false
+    }
+}
+```
+
+Caso houve algum erro por parte do servidor e/ou dos parâmetros informados.
+
+```JSON
+{
+    "success" : false
+}
+```
+
+Mais informações sobre esta requisição consulte o [javadoc](http://www.nfscan.cc/docs/nfscan/apidocs/cc/nfscan/server/controller/fe/TaxReceiptMobileController.html#check(java.lang.String,%20java.lang.String)) 
