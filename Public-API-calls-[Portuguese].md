@@ -52,7 +52,9 @@ counterSignature | Contra senha gerada a partir da senha obtida na requisição 
 
 **Retorno**
 
-Caso o cupom fiscal foi processado com sucesso. Observe que a propriedade ```processed``` precisa ser igual a ```true``` e que os campos ```cnpj,date,coo,total``` são nullable, isso significa que eles poder ser igual a ```null``` caso não seja possível reconhecer algum valor no processo de extração de dados.
+Caso o cupom fiscal já tenha sido processado a propriedade ```processed``` será igual a ```true``` e os campos ```cnpj,date,coo,total``` serão retornados.
+
+Os campos ```cnpj,date,coo,total``` são nullable, isso significa que eles poder ser igual a ```null``` caso não seja possível reconhecer algum valor no processo de extração de dados.
 
 ```JSON
 {
