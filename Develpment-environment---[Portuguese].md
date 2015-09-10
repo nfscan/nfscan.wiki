@@ -151,4 +151,6 @@ Se você seguiu os passos corretamente você deve visualizar algo bem similar a 
 
 ![](https://github.com/nfscan/nfscan/blob/master/03-Documentation/02-DocAssets/wiki-dev-env-20.png)
 
+Agora que você já configurou o servidor web o nfscan é hora de configurar o ocr-process-service. Este serviço é o que recebe as notas enviadas pelo web server e diz os dados que ele encontrou. As instruções podem ser [encontradas aqui](https://github.com/nfscan/ocr-process-service).
+
 Pronto. :+1: 
