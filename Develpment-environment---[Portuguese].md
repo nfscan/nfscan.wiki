@@ -98,7 +98,7 @@ Para criar a policy siga os seguintes passos:
 
 ![](https://github.com/nfscan/nfscan/blob/master/03-Documentation/02-DocAssets/wiki-dev-env-13.png)
 
-+ Preencha os campos conforme a figura abaixo. O conteúdo do Policy Document pode ser encontrado [aqui](https://github.com/nfscan/nfscan/blob/master/04-Infrastructure/01-IAM/01-Development/nfscan_development_policy.json). **Não se esqueça de substituir a region de acordo com suas configurações**.
++ Preencha os campos conforme a figura abaixo. O conteúdo do Policy Document pode ser encontrado [aqui](https://github.com/nfscan/nfscan/blob/master/04-Infrastructure/01-IAM/01-Development/nfscan_development_policy.json). **Não se esqueça de substituir a region de acordo com suas configurações, e substituir o valor ```bucket_que_voce_criou_no_primeiro_passo``` pelo bucket name que você criou nos primeiros passos**.
 
 ![](https://github.com/nfscan/nfscan/blob/master/03-Documentation/02-DocAssets/wiki-dev-env-14.png)
 
