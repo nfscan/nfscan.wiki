@@ -83,9 +83,8 @@ Nessa etapa nós vamos criar algumas necessárias para o funcionamento do nfscan
 
 Nessa etapa nós vamos criar uma policy para permitir acessos ao recursos que acabamos de criar e um usuário do qual vamos associar esta policy.  
 
-Para isso você precisará saber duas coisas:
+Para isso você precisará saber o seguinte:
 + region - Vou utilizar ```sa-east-1``` para o AWS Region de São paulo. Caso esta não seja a região em que você vai colocar o nfscan verifique o [código da sua região](http://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-regions-availability-zones.html).
-+ account id - Vou utilizar o número 000000000000 como meu account id, para saber o seu visite https://console.aws.amazon.com/billing/home#/account
 
 Para criar a policy siga os seguintes passos:
 
@@ -99,7 +98,7 @@ Para criar a policy siga os seguintes passos:
 
 ![](https://github.com/nfscan/nfscan/blob/master/03-Documentation/02-DocAssets/wiki-dev-env-13.png)
 
-+ Preencha os campos conforme a figura abaixo. O conteúdo do Policy Document pode ser encontrado [aqui](https://github.com/nfscan/nfscan/blob/master/04-Infrastructure/01-IAM/01-Development/nfscan_development_policy.json). **Não se esqueça de substituir o account id e o region de acordo com suas configurações**.
++ Preencha os campos conforme a figura abaixo. O conteúdo do Policy Document pode ser encontrado [aqui](https://github.com/nfscan/nfscan/blob/master/04-Infrastructure/01-IAM/01-Development/nfscan_development_policy.json). **Não se esqueça de substituir a region de acordo com suas configurações**.
 
 ![](https://github.com/nfscan/nfscan/blob/master/03-Documentation/02-DocAssets/wiki-dev-env-14.png)
 
